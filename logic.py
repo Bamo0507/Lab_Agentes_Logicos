@@ -1,5 +1,8 @@
+# --------------------------------------------
+# Bryan Alberto Martínez Orellana - 23542
+# Adriana Sophia Palacios Contreras - 23044
+# --------------------------------------------
 import itertools
-
 
 class Sentence():
     def evaluate(self, model):
@@ -245,19 +248,36 @@ def model_check(knowledge, query):
     def check_all(knowledge, query, symbols, model):
         """Checks if knowledge base entails query, given a particular model."""
 
-        # If model has an assignment for each symbol
+        # Si ya no quedan simbolos pendientes, el modelo ya esta completo
         if not symbols:
-            # CASO BASE 
-            # If knowledge base is true in model, then query must also be true
+            # Si todo lo que el agente sabe es verdadero, lo que se desea comprobar 
+            # tambien debe serlo
             if knowledge.evaluate(model):
                 return query.evaluate(model)
+
+            # Si lo que sabemos no se cumple en este modelo, este caso no afecta el resultado
             return True
         else:
-            # Implemente función recursiva
-            return True 
+            # Tomar símbolo sin valor asignado
+            remaining_symbols = symbols.copy()
+            symbol = remaining_symbols.pop()
 
+            # Primero, evaluar qué pasa si es true
+            model_true = model.copy()
+            model_true[symbol] = True
 
+            # Segundo, evaluar qué pasa si es false
+            model_false = model.copy()
+            model_false[symbol] = False
+
+            # Es true si ambos casos son verdaderos
+            return (
+                check_all(knowledge, query, remaining_symbols, model_true)
+                and check_all(knowledge, query, remaining_symbols, model_false)
+            )
+
+    # Se juntan los símbolos que aparecen en la base de conocimiento y lo que se quiere saber
     symbols = set.union(knowledge.symbols(), query.symbols())
 
-    # Check that knowledge entails query
+    # Se comienza sin valores, luego se van agregando al ir evaluando
     return check_all(knowledge, query, symbols, dict())
