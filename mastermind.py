@@ -131,13 +131,3 @@ def solve_mastermind(secret):
             if knowledge.evaluate(model_of(candidate))
         ]
         search_space_sizes.append(len(candidates))
-
-# Test
-combinations_count = len(generate_all_combinations())
-print(f"Cantidad de posibilidades: {combinations_count}")
-
-secret = ("azul", "rojo", "azul", "negro")
-
-attempts, search_space_sizes = solve_mastermind(secret)
-print(f"Intentos necesarios: {attempts}")
-print(f"Espacio de busqueda por intento: {search_space_sizes}")
